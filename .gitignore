@@ -14,3 +14,6 @@ Thumbs.db
 .vscode/
 .idea/
 coverage/
+
+# Claude Code local (máy cá nhân, không commit)
+.claude/settings.local.json
