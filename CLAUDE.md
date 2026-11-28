@@ -1,0 +1,32 @@
+# Commands
+- Dev: `npm run dev` (overlay: http://localhost:3000/overlay, control: /admin)
+- Build: `npm run build`
+- Test toàn bộ: `npm test`
+- Test 1 file: `npm test -- src/game/scoring.test.ts`
+- Chạy trước khi báo xong: `npm run build && npm test`
+
+# Conventions (khác mặc định)
+- ESM only (`"type": "module"`), import nội bộ kèm đuôi `.js`
+- `src/game/**` là pure logic: không I/O, không `Date.now()`, không `Math.random()` —
+  nhận `now` và `rng` qua tham số để test deterministic
+- Adapter `src/adapters/tiktok` dịch event lib sang `AppEvent` nội bộ ngay tại biên;
+  `src/game` không được import type của `tiktok-live-connector`
+- State là `readonly`, luôn trả object mới, không mutate
+- Async nhận `AbortSignal`; không để `setInterval`/`setTimeout` không clear được
+
+# Gotchas
+- Gift streak: bỏ qua event khi `giftType === 1 && !repeatEnd`, nếu không cộng điểm 2 lần
+- Gift áp độ khó cho **vòng sau** (enqueue), không đổi câu đang chạy
+- Map gift → độ khó theo `diamondCount`, không theo tên gift (tên đổi theo region)
+- Chấm đáp án theo thứ tự `receivedAt` tại server; loại comment có timestamp < lúc hiện đề
+- Key người chơi là `uniqueId`; `nickname` chỉ để hiển thị (nickname đổi được)
+- Không connect TikTok thật trong test — dùng fixture JSON ở `tests/fixtures/`
+- Reconnect phải exponential backoff (1s → cap 60s); loop vô hạn sẽ đốt quota sign server
+- `SIGN_API_KEY` đọc từ `.env` (đã gitignore), không hard-code
+- Overlay 1080x1920: chừa đáy ~25% (comment feed) và phải ~15% (nút tim/share)
+
+# Workflow
+- Việc đụng nhiều file: đưa plan trước khi sửa
+- Sửa nghiệp vụ: sửa `docs/plans/*.md` → viết test (RED) → code (GREEN) → chạy full test
+- Không commit khi chưa được yêu cầu
+- Khi compact: giữ danh sách file đã sửa và lệnh test
