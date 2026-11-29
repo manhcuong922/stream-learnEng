@@ -17,3 +17,14 @@ coverage/
 
 # Claude Code local (máy cá nhân, không commit)
 .claude/settings.local.json
+
+# Báo cáo test
+.vitest/
+playwright-report/
+test-results/
+
+# Dữ liệu runtime (config đang dùng, state BXH)
+/data/
+
+# Giao diện đã build
+/web/dist/

@@ -1,13 +1,13 @@
 # Plan: Live quiz tiếng Anh tự động trên TikTok
 
-Trạng thái: **DRAFT v2 — đã chốt các câu hỏi mở, chờ duyệt** · Ngày: 2026-11-29
+Trạng thái: **v3 — đang triển khai.** Xong: bước 1–6 + adapter TikTok (bước 8, chưa test live đông người). Còn: bước 7 (bộ từ CEFR + TTS), 7b (âm thanh), 9 (tải + tổng duyệt). · Ngày: 2026-11-29
 
 ## 1. Yêu cầu
 
 | # | Yêu cầu | Đã chốt |
 |---|---------|---------|
 | R1 | Mỗi vòng hiện nghĩa tiếng Việt (vd "nóng") + ô trống = số chữ đáp án ("hot" → 3 ô) | |
-| R2 | Trong thời gian vòng (mặc định 15s), chữ lộ dần từng chữ làm gợi ý | Luôn giữ ≥ `minHiddenLetters` chữ ẩn |
+| R2 | Trong thời gian vòng (mặc định 15s), chữ lộ dần từng chữ làm gợi ý | Luôn giữ ≥ `minHiddenLetters` chữ ẩn và lộ ≤ `maxRevealRatio` số chữ |
 | R3 | **Thời gian thực**: comment đúng được chấm và hiện lên overlay ngay lúc nhận, không đợi hết vòng | Xem mục 3 |
 | R4 | N người đúng nhanh nhất được điểm theo hạng (`pointsByRank`) | Chỉ tính theo tốc độ, **không** nhân điểm theo số chữ đã lộ |
 | R5 | Hết vòng: đọc đáp án (TTS) + thông báo người nhanh nhất | |
@@ -17,6 +17,11 @@ Trạng thái: **DRAFT v2 — đã chốt các câu hỏi mở, chờ duyệt** 
 | R8 | Vòng **luôn chạy đủ thời gian**, không kết thúc sớm khi đủ N người | |
 | R9 | Sau M vòng → BXH chung cuộc → reset BXH | |
 | R10 | Mọi thông số chỉnh được từ trang `/admin`, lưu lại, áp dụng từ vòng kế tiếp | |
+| R11 | Bộ từ B1–C2 lấy từ nguồn mở trên mạng | Xem 2.4 |
+| R12 | Chống spam đoán mò: comment > `answerMaxTokens` từ bị bỏ qua | Mặc định 2 |
+| R13 | Tắt/mở lại app giữa mùa → BXH chạy tiếp; reset bằng nút trên admin | |
+| R14 | Nhạc nền + hiệu ứng âm thanh tự cấu hình: upload file hoặc link YouTube | Xem 2.6 |
+| R15 | Trả lời sai được đoán tiếp không giới hạn; chỉ lần đúng đầu tiên được tính | |
 
 ## 2. Kiến trúc
 
@@ -45,8 +50,8 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 
 - Module:
   - `reveal.ts` — lịch lộ chữ đều trong `roundSeconds`, vị trí random theo `rng` truyền vào.
-  - `answer.ts` — `normalize()` (lowercase, trim, bỏ dấu câu/emoji), `isCorrect()` (khớp cả comment hoặc 1 từ trong comment — config `answerMatch`).
-  - `scoring.ts` — chấm theo `receivedAt`, loại comment `< shownAt`, mỗi `uniqueId` 1 lần/vòng, top N = `pointsByRank.length`. Người đúng sau top N vẫn hiện "đúng" nhưng 0 điểm.
+  - `answer.ts` — `normalize()` (lowercase, trim, bỏ dấu câu/emoji), `isCorrect()` (khớp cả comment hoặc 1 từ trong comment — config `answerMatch`); comment có > `answerMaxTokens` từ thì bỏ qua. Chấp nhận `en` và các `alt` của từ.
+  - `scoring.ts` — chấm theo `receivedAt`; nhiều comment cùng 1 đợt (TikTok đẩy theo batch ~1s) thì tie-break theo `createTime` TikTok gửi kèm, rồi theo `msgId`; loại comment `< shownAt`, mỗi `uniqueId` 1 lần/vòng, top N = `pointsByRank.length`. Người đúng sau top N vẫn hiện "đúng" nhưng 0 điểm.
   - `giftQueue.ts` — gift → `{ level, roundsLeft: K, by: nickname }` đẩy vào hàng đợi FIFO; mỗi vòng mới lấy entry đầu, giảm `roundsLeft`, hết thì sang quà tiếp theo. Hàng rỗng → random level theo `randomLevelWeights` bằng `rng` truyền vào (test deterministic được). Giới hạn `giftQueueMax`.
   - `leaderboard.ts` — cộng điểm, sort (điểm desc, thời điểm đạt asc), reset mùa.
   - `picker.ts` — chọn từ theo level, không lặp trong `noRepeatWindow` vòng gần nhất.
@@ -54,7 +59,9 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 ### 2.2 Server — `src/server/`
 
 - `runner.ts`: giữ state; event tới là `reduce` + broadcast **ngay trong cùng lượt xử lý** (không gom theo tick). Timer: 1 `setTimeout` tới deadline gần nhất (lộ chữ tiếp / hết vòng), luôn clear qua `AbortSignal`.
-- HTTP: `/overlay`, `/admin`, `/audio/*`; WS `/ws`.
+- HTTP: `/overlay`, `/admin`, `/audio/*`; WS `/ws`. Server chỉ bind `127.0.0.1` → admin chỉ mở được trên máy chạy.
+- Persist `data/state.json` (BXH, số câu trong mùa, hàng đợi quà) sau mỗi vòng; khởi động lại thì nạp lại và chạy tiếp mùa.
+- Đếm số request sign server trong ngày, admin cảnh báo khi > 80% quota (free tier 2500/ngày).
 - Config: `config.json`, validate bằng zod; admin sửa → validate → ghi file → `ConfigChanged` → áp dụng từ vòng kế tiếp. Lỗi validate trả về admin, không ghi.
 
 ### 2.3 Adapter TikTok — `src/adapters/tiktok/`
@@ -66,8 +73,16 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 
 ### 2.4 Dữ liệu & âm thanh — `src/data/`
 
-- `words.json`: `{ id, en, vi, level }`. Level 1: 3–4 chữ, 2: 5–6, 3: 7–9, 4: 10+.
-- `scripts/validate-words.ts`: không trùng, chỉ a–z, đủ audio.
+- **Nguồn từ** (bộ mở, dùng được thương mại):
+  - B1, B2: **CEFR-J Vocabulary Profile** (Tono, TUFS) — kiểm tra lại điều khoản trên cefr-j.org khi tải.
+  - C1, C2: **Octanove C1/C2 Vocabulary Profile** — CC BY-SA 4.0.
+  - Cả hai có trong repo `openlanguageprofiles/olp-en-cefrj`. Không dùng Oxford 3000/5000 hay English Vocabulary Profile vì có bản quyền.
+  - CC BY-SA ⇒ ghi nguồn trong README + trang admin; file từ đã thêm nghĩa Việt cũng theo CC BY-SA.
+- **Level = CEFR**: 1 = B1, 2 = B2, 3 = C1, 4 = C2.
+- **Lọc**: 1 từ đơn, chỉ a–z, dài 3–12 chữ, ưu tiên danh/tính/động từ có nghĩa Việt rõ ràng; bỏ tên riêng, từ viết tắt.
+- **Nghĩa Việt**: nguồn gốc không có → `scripts/build-words.ts` tạo bản nháp nghĩa Việt (dịch tự động), xuất `words.csv` để bạn duyệt/sửa bằng Excel, rồi build ra `words.json`.
+- `words.json`: `{ id, en, alt[], vi, level, pos }`. `alt` = đáp án khác được chấp nhận cùng độ dài.
+- `scripts/validate-words.ts`: không trùng, chỉ a–z, `alt` cùng độ dài với `en`, đủ audio, mỗi level ≥ 100 từ.
 - TTS sinh sẵn mp3 offline (`scripts/gen-tts.ts`) — không dùng Web Speech API vì browser source thường không có voice. Tên người thắng chỉ hiển thị chữ + jingle cố định, không đọc nickname.
 
 ### 2.5 Bộ cấu hình — `config.json`
@@ -82,14 +97,38 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 | `roundsPerSeason` | 20 | Số câu trước khi reset BXH |
 | `seasonEndSeconds` | 10 | Thời gian hiện BXH chung cuộc |
 | `minHiddenLetters` | 1 | Số chữ luôn giữ ẩn |
+| `maxRevealRatio` | 0.6 | Lộ tối đa bao nhiêu % số chữ (từ 10 chữ lộ tối đa 6); lấy điều kiện chặt hơn giữa 2 cái |
 | `answerMatch` | `"token"` | `"exact"` cả comment / `"token"` 1 từ trong comment |
-| `giftTiers` | 1→L1, 5→L2, 30→L3, 100→L4 | `minDiamonds` → level |
+| `answerMaxTokens` | 2 | Comment nhiều hơn số từ này bị bỏ qua (chống đoán mò) |
+| `giftTiers` | 1→B1, 5→B2, 30→C1, 100→C2 | `minDiamonds` → level |
 | `giftRoundsPerGift` | 3 | Mỗi quà áp độ khó cho bao nhiêu câu |
 | `giftValueMode` | `"combo"` | Tính diamond theo cả combo hay 1 quà |
 | `giftQueueMax` | 30 | Giới hạn hàng đợi quà |
 | `randomLevelWeights` | `[4,3,2,1]` | Trọng số random level 1–4 khi không có quà (`[1,1,1,1]` = đều nhau) |
 | `noRepeatWindow` | 50 | Không lặp từ trong X câu gần nhất |
 | `leaderboardSize` | 10 | Số dòng BXH hiển thị |
+| `audio.*` | xem 2.6 | Nhạc nền, hiệu ứng, âm lượng |
+
+### 2.6 Âm thanh & nhạc — chỉnh trong `/admin`
+
+- **Nhạc nền** — `audio.music.source`:
+  - `"files"` (**khuyên dùng**): upload nhiều mp3/ogg/wav lên admin → playlist phát lặp, chọn tuần tự/ngẫu nhiên. Nhạc miễn phí bản quyền lấy hợp pháp từ YouTube Audio Library (Studio → Thư viện âm thanh → tải về) rồi upload lên.
+  - `"youtube"`: dán link video/playlist YouTube → overlay nhúng YouTube IFrame Player để phát. Lưu ý: (1) điều khoản YouTube yêu cầu player hiển thị (tối thiểu 200x200), không được ẩn để chỉ lấy tiếng → phải chừa 1 ô góc màn hình; (2) cần mạng ổn định, có quảng cáo xen ngang; (3) nhạc có bản quyền dễ bị TikTok tắt tiếng / gỡ live. Không tải nhạc từ YouTube về (vi phạm điều khoản).
+  - `"off"`.
+- **Hiệu ứng** — mỗi slot upload 1 file riêng, có nút nghe thử và nút về mặc định:
+
+| Slot | Phát khi |
+|------|----------|
+| `countdown` | Đếm ngược 3-2-1 |
+| `letterReveal` | Lộ 1 chữ |
+| `correct` | Có người đúng (gộp nếu nhiều người cùng lúc) |
+| `roundEnd` | Hết giờ, trước khi đọc đáp án |
+| `gift` | Có quà xếp hàng |
+| `seasonEnd` | BXH chung cuộc |
+
+- **Âm lượng**: `master`, `music`, `sfx`, `voice` (TTS đáp án) — slider 0–100. `duckMusic`: tự hạ nhạc nền còn X% khi đọc đáp án.
+- Upload: chỉ mp3/ogg/wav, tối đa 20MB/file, kiểm tra cả đuôi file và nội dung đầu file; lưu ở `data/audio/user/` (gitignore). Mặc định đi kèm bộ hiệu ứng miễn phí bản quyền (CC0).
+- Đổi nhạc/hiệu ứng áp dụng **ngay** (không đợi vòng sau) qua message WS `audioConfig`.
 
 ## 3. Thời gian thực
 
@@ -125,12 +164,15 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 
 | Tầng | Công cụ | Nội dung | Khi chạy |
 |------|---------|----------|----------|
-| Unit game | vitest | lộ chữ (không vượt `len - minHidden`), normalize, comment trước `shownAt` bị loại, trùng user, top N + `pointsByRank`, người thứ N+1 đúng 0 điểm, vòng không kết thúc sớm, gift → K câu tiếp, nhiều quà lần lượt FIFO, không quà → random level đúng phân phối trọng số (rng cố định), trọng số 0 thì level đó không bao giờ ra, `giftQueueMax`, gift streak không tính 2 lần, reset sau M câu, config mới chỉ áp từ vòng sau | mỗi commit |
+| Unit game | vitest | lộ chữ (không vượt `len - minHidden`), normalize, comment trước `shownAt` bị loại, trùng user, top N + `pointsByRank`, người thứ N+1 đúng 0 điểm, vòng không kết thúc sớm, gift → K câu tiếp, nhiều quà lần lượt FIFO, không quà → random level đúng phân phối trọng số (rng cố định), trọng số 0 thì level đó không bao giờ ra, `giftQueueMax`, gift streak không tính 2 lần, reset sau M câu, config mới chỉ áp từ vòng sau, comment > `answerMaxTokens` từ bị bỏ, đáp án `alt` được chấp nhận, tie-break cùng batch theo `createTime`, sai rồi đúng vẫn được tính, nạp lại state giữa mùa | mỗi commit |
+| Data | vitest | `validate-words` chạy trên `words.json` thật; build CSV → JSON giữ nguyên dữ liệu | mỗi commit |
+| Audio upload | vitest | chặn file sai định dạng (đổi đuôi .exe → .mp3), file > 20MB, tên file có `../` | mỗi commit |
 | Property | fast-check | mọi chuỗi comment ngẫu nhiên: tổng điểm/vòng ≤ sum(pointsByRank), không ai 2 lần/vòng, hạng theo đúng thứ tự `receivedAt` | mỗi commit |
 | Config | vitest | zod chặn giá trị sai (`roundSeconds ≤ 0`, `pointsByRank` rỗng, tiers không tăng dần) | mỗi commit |
 | Adapter | vitest + fixture | fixture thật → `AppEvent` đúng; backoff 1→2→4…→60s (fake timers) | mỗi commit |
 | Integration | vitest + fake timers + WS client | FakeSource chạy trọn 1 mùa; assert chuỗi message, `seq` liên tục, latency comment→WS < 100ms | mỗi commit |
 | UI visual | Playwright | `/overlay?mock=<scene>` → screenshot 1080x1920: countdown, đang lộ chữ, 1/3 người đúng xuất hiện, result, BXH, toast quà, nickname dài/emoji | khi sửa overlay |
+| UI audio | Playwright | đổi nhạc/âm lượng trên admin → overlay nhận `audioConfig` và đổi `src`/`volume` của thẻ audio; duck nhạc khi TTS phát | khi sửa audio |
 | UI layout | Playwright | phần tử chính nằm ngoài đáy 25% / phải 15% | khi sửa overlay |
 | UI realtime | Playwright + server + FakeSource | gửi comment đúng → thẻ người thắng hiện trên DOM < 300ms; tắt server → "reconnecting" → tự hồi phục bằng snapshot | trước live |
 | Tải | script | bot 50 comment/s × 10 phút: không rò timer/RAM, latency p99 < 100ms | trước live |
@@ -144,7 +186,8 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 4. **Server runner** realtime + WS + persist + config hot-reload.
 5. **FakeSource + Admin page** (form config, nút giả lập) → chạy toàn hệ thống không cần TikTok.
 6. **Overlay UI** + Playwright.
-7. **Data**: words.json (~300 từ / 4 level) + validate + gen TTS.
+7. **Data**: tải CEFR-J + Octanove → lọc → nháp nghĩa Việt → `words.csv` cho bạn duyệt → `words.json` + validate + gen TTS.
+7b. **Âm thanh**: upload/playlist, slot hiệu ứng, slider âm lượng, ducking, chế độ YouTube.
 8. **Adapter TikTok thật** + record fixture + reconnect.
 9. **Tải + tổng duyệt**.
 

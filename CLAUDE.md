@@ -3,7 +3,9 @@
 - Build: `npm run build`
 - Test toàn bộ: `npm test`
 - Test 1 file: `npm test -- src/game/scoring.test.ts`
-- Chạy trước khi báo xong: `npm run build && npm test`
+- E2E giao diện (Playwright, tự bật server cổng 3210): `npm run e2e` — ảnh chụp ở `test-results/overlay/`
+- Xem cảnh overlay không cần server: `/overlay?mock=revealing` (danh sách cảnh: `src/web/scenes.ts`)
+- Chạy trước khi báo xong: `npm run typecheck && npm run build && npm test` (+ `npm run e2e` nếu sửa `src/web`/`web`)
 
 # Conventions (khác mặc định)
 - ESM only (`"type": "module"`), import nội bộ kèm đuôi `.js`
