@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Live quiz</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f1117; --card:#181b24; --line:#2a2f3c; --text:#e8eaf0; --muted:#8a90a0; --ok:#3ecf8e; --warn:#f5b84b; --bad:#ef5b5b; --accent:#6aa8ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, 'Segoe UI', sans-serif; padding:16px; }
+  header { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  header h1 { font-size:18px; margin:0 8px 0 0; }
+  .layout { display:grid; grid-template-columns: 340px 1fr; gap:12px; align-items:start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .cols { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; min-width:0; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  .pill { font-size:12px; padding:2px 10px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.bad { color:var(--bad); border-color:var(--bad); } .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .preview { position:relative; width:100%; aspect-ratio: 1080 / 1920; overflow:hidden; border-radius:8px; border:1px solid var(--line); background:#000; }
+  .preview iframe { position:absolute; left:0; top:0; width:1080px; height:1920px; border:0; transform-origin:0 0; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; align-items:center; }
+  .row > input { flex:1 1 100px; min-width:0; }
+  button, input, select { font:inherit; color:inherit; background:#0b0d12; border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
+  button { cursor:pointer; } button:hover { border-color:var(--accent); } button.primary { background:#1d3b66; border-color:var(--accent); }
+  .form { display:grid; grid-template-columns: 1fr 140px; gap:6px 10px; align-items:center; }
+  .form label { color:var(--text); } .form small { display:block; color:var(--muted); font-size:12px; }
+  .form input, .form select { width:100%; }
+  .log { height:320px; overflow:auto; font:12px/1.55 ui-monospace, Consolas, monospace; background:#0b0d12; border-radius:6px; padding:8px; }
+  .log div { white-space:nowrap; }
+  table { width:100%; border-collapse:collapse; } td { padding:3px 4px; border-bottom:1px solid var(--line); } td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .msg { min-height:20px; margin-top:6px; } .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .muted { color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎛 Live quiz — Admin</h1>
+  <span id="conn" class="pill bad">mất kết nối</span>
+  <span id="src" class="pill">nguồn: –</span>
+  <span id="phase" class="pill">–</span>
+  <span id="season" class="pill">–</span>
+  <a href="/overlay" target="_blank" rel="noopener">Mở overlay ↗</a>
+  <a href="/overlay?guides=1" target="_blank" rel="noopener">Overlay + vùng cấm ↗</a>
+</header>
+<div class="layout">
+  <aside class="card">
+    <h2>Xem trước overlay</h2>
+    <div class="preview" id="preview"><iframe src="/overlay" title="overlay preview" tabindex="-1"></iframe></div>
+  </aside>
+  <div class="cols">
+    <section class="card">
+      <h2>Điều khiển</h2>
+      <div class="row">
+        <button data-cmd="start">▶ Chạy</button>
+        <button data-cmd="pause">⏸ Dừng sau câu này</button>
+        <button data-cmd="skipRound">⏭ Bỏ qua câu</button>
+        <button data-cmd="resetLeaderboard" id="resetBtn">♻ Reset BXH</button>
+      </div>
+      <h2 style="margin-top:14px">Bot người xem giả</h2>
+      <div class="form" id="botForm">
+        <label for="botEnabled">Bật bot</label><input id="botEnabled" type="checkbox" style="width:auto;justify-self:start">
+        <label for="botCps">Comment / giây</label><input id="botCps" type="number" min="0.2" max="50" step="0.2">
+        <label for="botRatio">Tỉ lệ trả lời đúng<small>0 – 1</small></label><input id="botRatio" type="number" min="0" max="1" step="0.05">
+        <label for="botGpm">Quà / phút</label><input id="botGpm" type="number" min="0" max="60" step="1">
+      </div>
+      <div class="row" style="margin-top:8px"><button id="botApply" class="primary">Áp dụng bot</button></div>
+      <h2 style="margin-top:14px">Giả lập comment</h2>
+      <form class="row" id="simComment"><input name="nickname" value="Lan" aria-label="tên"><input name="text" placeholder="nội dung comment" autocomplete="off" aria-label="comment"><button>Gửi</button></form>
+      <h2>Giả lập quà</h2>
+      <form class="row" id="simGift"><input name="nickname" value="Minh" aria-label="tên"><input name="diamondCount" type="number" value="100" min="1" aria-label="kim cương"><input name="repeatCount" type="number" value="1" min="1" aria-label="combo"><button>Tặng</button></form>
+      <div id="ctrlMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Câu hiện tại</h2>
+      <div id="current" class="muted">–</div>
+      <h2 style="margin-top:12px">Bảng xếp hạng</h2>
+      <table id="board"></table>
+      <h2 style="margin-top:12px">Hàng đợi quà</h2>
+      <table id="gifts"></table>
+    </section>
+
+    <section class="card">
+      <h2>Sự kiện realtime</h2>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="card">
+      <h2>Cấu hình game <span class="muted">(áp dụng từ câu sau)</span></h2>
+      <form id="configForm" class="form"></form>
+      <div class="row" style="margin-top:10px"><button id="saveConfig" class="primary">💾 Lưu cấu hình</button><button id="reloadConfig" type="button">Tải lại</button></div>
+      <div id="configMsg" class="msg"></div>
+    </section>
+  </div>
+</div>
+<script type="module" src="/dist/admin.js"></script>
+</body>
+</html>

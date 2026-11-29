@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Overlay — Live quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="/overlay.css">
+</head>
+<body data-phase="idle">
+<div id="stage" class="stage">
+  <div id="conn" class="conn" hidden>⚠ Mất kết nối — đang kết nối lại…</div>
+
+  <header class="top" data-safe>
+    <div class="progress"><span id="roundNo">Câu –</span><span id="seasonNo" class="muted"></span></div>
+    <div id="level" class="level" hidden></div>
+  </header>
+  <div id="nextLine" class="next-line" data-safe></div>
+
+  <div class="timer" data-safe>
+    <div class="bar"><div id="bar" class="fill"></div></div>
+    <div id="seconds" class="seconds"></div>
+  </div>
+
+  <main id="card" class="card" data-safe>
+    <div id="cardLabel" class="label"></div>
+    <div id="prompt" class="prompt"></div>
+    <div id="boxes" class="boxes"></div>
+    <div id="giftBy" class="gift-by"></div>
+  </main>
+
+  <div id="cta" class="cta" data-safe></div>
+  <div id="toasts" class="toasts" data-safe></div>
+
+  <section id="winners" class="winners" data-safe></section>
+  <section id="board" class="board" data-safe></section>
+
+  <section id="season" class="season" data-safe hidden></section>
+
+  <div id="guides" class="guides" hidden><div class="g-bottom">Vùng comment TikTok (25%)</div><div class="g-right">Nút tim / share (15%)</div></div>
+</div>
+<script type="module" src="/dist/overlay.js"></script>
+</body>
+</html>
