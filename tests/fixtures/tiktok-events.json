@@ -1,0 +1,15 @@
+{
+  "_note": "Fixture dựng tay theo kiểu tiktok-live-proto/v3. Thay bằng file ghi từ live thật: npm run tiktok -- @user --record tests/fixtures/<tên>.json",
+  "chat": [
+    { "common": { "msgId": "7400000000000000001", "createTime": "1764400000123" }, "user": { "uniqueId": "lan.nguyen", "nickname": "Lan 🌸" }, "content": "hot" },
+    { "common": { "msgId": "7400000000000000002", "createTime": "1764400000456" }, "user": { "uniqueId": "minh99", "nickname": "Minh" }, "content": "HOT nha" },
+    { "common": { "msgId": "7400000000000000003" }, "user": { "uniqueId": "no_time", "nickname": "" }, "content": "cold" },
+    { "common": { "msgId": "7400000000000000004", "createTime": "1764400000999" }, "content": "no user" }
+  ],
+  "gift": [
+    { "_case": "rose streak in progress", "common": { "msgId": "g1" }, "user": { "uniqueId": "minh99", "nickname": "Minh" }, "gift": { "id": "5655", "name": "Rose", "diamondCount": 1, "type": 1 }, "repeatCount": 3, "repeatEnd": 0 },
+    { "_case": "rose streak end", "common": { "msgId": "g2" }, "user": { "uniqueId": "minh99", "nickname": "Minh" }, "gift": { "id": "5655", "name": "Rose", "diamondCount": 1, "type": 1 }, "repeatCount": 5, "repeatEnd": 1 },
+    { "_case": "non-streak gift", "common": { "msgId": "g3" }, "user": { "uniqueId": "lan.nguyen", "nickname": "Lan 🌸" }, "gift": { "id": "6064", "name": "GG", "diamondCount": 30, "type": 2 }, "repeatCount": 1, "repeatEnd": 0 },
+    { "_case": "legacy giftDetails shape", "common": { "msgId": "g4" }, "user": { "uniqueId": "old", "nickname": "Old" }, "giftDetails": { "diamondCount": 100, "giftType": 2 }, "repeatCount": 1, "repeatEnd": false }
+  ]
+}
