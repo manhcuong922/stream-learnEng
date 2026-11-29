@@ -12,6 +12,8 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     viewport: { width: 1080, height: 1920 },
     trace: 'retain-on-failure',
+    // Giống OBS browser source: cho phát âm thanh không cần người dùng bấm.
+    launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
   },
   webServer: {
     command: 'node scripts/e2e-server.mjs',

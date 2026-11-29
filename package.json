@@ -19,7 +19,11 @@
     "tiktok": "tsx src/cli/tiktok-watch.ts",
     "build:web": "node scripts/build-web.mjs",
     "start": "node dist/server/main.js",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "words:build": "tsx scripts/words/build.ts",
+    "words:check": "tsx scripts/words/build.ts --check",
+    "words:candidates": "tsx scripts/words/candidates.ts",
+    "words:tts": "tsx scripts/words/tts.ts"
   },
   "repository": {
     "type": "git",
@@ -43,6 +47,7 @@
     "@vitest/ui": "^5.1.2",
     "esbuild": "^0.28.2",
     "fast-check": "^4.11.0",
+    "msedge-tts": "^2.1.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

@@ -156,7 +156,28 @@ function renderSeason(s: OverlayState): void {
       .join('')}</div>`;
 }
 
+// ---------- đọc đáp án ----------
+const muted = params.get('mute') === '1';
+const voice = new Audio();
+voice.preload = 'auto';
+
+/** Phát file đọc sinh sẵn; không có file / không phát được thì dùng giọng của trình duyệt. */
+function speakAnswer(answer: string): void {
+  if (muted) return;
+  const fallback = () => {
+    if (!('speechSynthesis' in window)) return;
+    const utterance = new SpeechSynthesisUtterance(answer);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    speechSynthesis.speak(utterance);
+  };
+  voice.onerror = fallback;
+  voice.src = `/audio/words/${encodeURIComponent(answer)}.mp3`;
+  voice.play().catch(fallback);
+}
+
 function onEvent(event: LiveEvent): void {
+  if (event.kind === 'roundEnded') speakAnswer(event.answer);
   if (event.kind === 'giftQueued') {
     toast(`🎁 ${event.nickname} chọn ${event.rounds} câu ${LEVEL_LABEL[event.level]}!`);
   }

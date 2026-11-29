@@ -45,6 +45,24 @@ test('realtime: a correct comment shows a winner card on the overlay within 300m
   expect(latency).toBeLessThan(300);
 });
 
+test('reads the answer aloud when the round ends', async ({ page }) => {
+  await page.goto('/overlay');
+  await page.locator('body[data-phase="revealing"]').waitFor({ timeout: 30_000 });
+  const answer = answerFor((await page.locator('#prompt').textContent())!.trim());
+
+  const audio = await page.waitForResponse((r) => /\/audio\/words\/[a-z]+\.mp3$/.test(r.url()), { timeout: 20_000 });
+
+  expect(audio.url()).toContain(`/audio/words/${answer}.mp3`);
+  expect(audio.status()).toBe(200);
+  expect(audio.headers()['content-type']).toBe('audio/mpeg');
+});
+
+test('admin preview is muted so the answer is not read twice', async ({ page }) => {
+  await page.goto('/admin');
+
+  await expect(page.locator('#preview iframe')).toHaveAttribute('src', '/overlay?mute=1');
+});
+
 test('shows "reconnecting" when the socket drops and recovers by itself', async ({ page }) => {
   let connections = 0;
   await page.routeWebSocket('**/ws', (ws) => {

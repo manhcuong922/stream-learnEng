@@ -1,6 +1,6 @@
 # Plan: Live quiz tiếng Anh tự động trên TikTok
 
-Trạng thái: **v3 — đang triển khai.** Xong: bước 1–6 + adapter TikTok (bước 8, chưa test live đông người). Còn: bước 7 (bộ từ CEFR + TTS), 7b (âm thanh), 9 (tải + tổng duyệt). · Ngày: 2026-11-29
+Trạng thái: **v3 — đang triển khai.** Xong: bước 1–7 + adapter TikTok (bước 8, chưa test live đông người). Còn: 7b (nhạc nền + hiệu ứng), 9 (tải + tổng duyệt). · Ngày: 2026-11-29
 
 ## 1. Yêu cầu
 
