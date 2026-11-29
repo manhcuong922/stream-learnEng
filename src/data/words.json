@@ -1,67 +1,2867 @@
 {
-  "source": "Bộ mẫu tạm để chạy thử (soạn tay, level ước lượng). Bước 7 sẽ thay bằng bộ CEFR-J (B1–B2) + Octanove (C1–C2).",
+  "source": "CEFR-J Wordlist 1.5 (Tono, TUFS — http://www.cefr-j.org/) + Octanove Vocabulary Profile C1/C2 1.0 (CC BY-SA 4.0). Nghĩa tiếng Việt: CC BY-SA 4.0.",
   "words": [
-    { "en": "advice", "vi": "lời khuyên", "level": 1 },
-    { "en": "border", "vi": "biên giới", "level": 1 },
-    { "en": "career", "vi": "sự nghiệp", "level": 1 },
-    { "en": "danger", "vi": "mối nguy hiểm", "level": 1 },
-    { "en": "empty", "vi": "trống rỗng", "level": 1 },
-    { "en": "guest", "vi": "khách", "level": 1 },
-    { "en": "honest", "vi": "trung thực", "level": 1 },
-    { "en": "island", "vi": "hòn đảo", "level": 1 },
-    { "en": "journey", "vi": "chuyến đi", "level": 1 },
-    { "en": "medicine", "vi": "thuốc", "level": 1 },
-    { "en": "nervous", "vi": "lo lắng", "level": 1 },
-    { "en": "proud", "vi": "tự hào", "level": 1 },
-    { "en": "repair", "vi": "sửa chữa", "level": 1 },
-    { "en": "silver", "vi": "bạc (kim loại)", "level": 1 },
-    { "en": "trust", "vi": "tin tưởng", "level": 1 },
-
-    { "en": "achieve", "vi": "đạt được", "level": 2 },
-    { "en": "brave", "vi": "dũng cảm", "level": 2 },
-    { "en": "crowd", "vi": "đám đông", "level": 2 },
-    { "en": "decline", "vi": "suy giảm", "level": 2 },
-    { "en": "estimate", "vi": "ước tính", "level": 2 },
-    { "en": "flexible", "vi": "linh hoạt", "level": 2 },
-    { "en": "genuine", "vi": "chân thật", "level": 2 },
-    { "en": "harvest", "vi": "mùa gặt", "level": 2 },
-    { "en": "income", "vi": "thu nhập", "level": 2 },
-    { "en": "launch", "vi": "ra mắt", "level": 2 },
-    { "en": "mature", "vi": "trưởng thành", "level": 2 },
-    { "en": "obvious", "vi": "hiển nhiên", "level": 2 },
-    { "en": "predict", "vi": "dự đoán", "level": 2 },
-    { "en": "reliable", "vi": "đáng tin cậy", "level": 2 },
-    { "en": "survey", "vi": "khảo sát", "level": 2 },
-
-    { "en": "abandon", "vi": "từ bỏ", "level": 3 },
-    { "en": "barrier", "vi": "rào cản", "level": 3 },
-    { "en": "coherent", "vi": "mạch lạc", "level": 3 },
-    { "en": "deceive", "vi": "lừa dối", "level": 3 },
-    { "en": "elegant", "vi": "thanh lịch", "level": 3 },
-    { "en": "fragile", "vi": "mong manh", "level": 3 },
-    { "en": "grief", "vi": "nỗi đau buồn", "level": 3 },
-    { "en": "hostile", "vi": "thù địch", "level": 3 },
-    { "en": "incentive", "vi": "sự khuyến khích", "level": 3 },
-    { "en": "justify", "vi": "biện minh", "level": 3 },
-    { "en": "keen", "vi": "hăng hái", "level": 3 },
-    { "en": "meadow", "vi": "đồng cỏ", "level": 3 },
-    { "en": "notion", "vi": "khái niệm", "level": 3 },
-    { "en": "outrage", "vi": "sự phẫn nộ", "level": 3 },
-    { "en": "prosper", "vi": "thịnh vượng", "level": 3 },
-
-    { "en": "ambiguous", "vi": "mơ hồ, nước đôi", "level": 4 },
-    { "en": "benevolent", "vi": "nhân từ", "level": 4 },
-    { "en": "candid", "vi": "thẳng thắn", "level": 4 },
-    { "en": "diligent", "vi": "siêng năng", "level": 4 },
-    { "en": "eloquent", "vi": "hùng hồn", "level": 4 },
-    { "en": "frugal", "vi": "tằn tiện", "level": 4 },
-    { "en": "gullible", "vi": "cả tin", "level": 4 },
-    { "en": "meticulous", "vi": "tỉ mỉ", "level": 4 },
-    { "en": "nostalgia", "vi": "nỗi hoài niệm", "level": 4 },
-    { "en": "obsolete", "vi": "lỗi thời", "level": 4 },
-    { "en": "pragmatic", "vi": "thực dụng", "level": 4 },
-    { "en": "resilient", "vi": "kiên cường", "level": 4 },
-    { "en": "scrutiny", "vi": "sự xem xét kỹ", "level": 4 },
-    { "en": "tenacious", "vi": "bền bỉ", "level": 4 }
+    {
+      "en": "abandon",
+      "vi": "từ bỏ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "absorb",
+      "vi": "hấp thụ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "accurate",
+      "vi": "chính xác",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "affect",
+      "vi": "ảnh hưởng",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "angle",
+      "vi": "góc (hình học)",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "announcement",
+      "vi": "thông báo",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "applaud",
+      "vi": "vỗ tay hoan nghênh",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "appoint",
+      "vi": "bổ nhiệm",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "approval",
+      "vi": "sự chấp thuận",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "arrange",
+      "vi": "sắp xếp",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "arrival",
+      "vi": "sự đến nơi",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "assist",
+      "vi": "hỗ trợ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "astronomer",
+      "vi": "nhà thiên văn học",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "atmosphere",
+      "vi": "bầu khí quyển",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "attract",
+      "vi": "thu hút",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "available",
+      "vi": "có sẵn",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "awareness",
+      "vi": "nhận thức",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "bacon",
+      "vi": "thịt xông khói",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "battle",
+      "vi": "trận chiến",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "beast",
+      "vi": "con thú dữ",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "beaver",
+      "vi": "con hải ly",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "bleed",
+      "vi": "chảy máu",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "breakthrough",
+      "vi": "bước đột phá",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "breath",
+      "vi": "hơi thở",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "breathless",
+      "vi": "hụt hơi",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "bull",
+      "vi": "con bò đực",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "calculate",
+      "vi": "tính toán",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "candle",
+      "vi": "cây nến",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "capacity",
+      "vi": "sức chứa",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "carriage",
+      "vi": "xe ngựa",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "cave",
+      "vi": "hang động",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "coal",
+      "vi": "than đá",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "coastal",
+      "vi": "thuộc ven biển",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "coffin",
+      "vi": "quan tài",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "complex",
+      "vi": "phức tạp",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "concept",
+      "vi": "khái niệm",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "courageous",
+      "vi": "can đảm",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "crisis",
+      "vi": "khủng hoảng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "debris",
+      "vi": "mảnh vụn",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "delighted",
+      "vi": "vui mừng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "departure",
+      "vi": "sự khởi hành",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "destruction",
+      "vi": "sự phá hủy",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "determine",
+      "vi": "xác định",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "devastating",
+      "vi": "tàn khốc",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "discount",
+      "vi": "giảm giá",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "distant",
+      "vi": "xa xôi",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "emerge",
+      "vi": "nổi lên, xuất hiện",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "emotion",
+      "vi": "cảm xúc",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "endure",
+      "vi": "chịu đựng",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "entertain",
+      "vi": "giải trí",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "excellence",
+      "vi": "sự xuất sắc",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "extinction",
+      "vi": "sự tuyệt chủng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "farewell",
+      "vi": "lời chia tay",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "feast",
+      "vi": "bữa tiệc lớn",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "freezing",
+      "vi": "lạnh cóng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "frozen",
+      "vi": "đông lạnh",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "gap",
+      "vi": "khoảng trống",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "gentleman",
+      "vi": "quý ông",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "giggle",
+      "vi": "cười khúc khích",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "gorgeous",
+      "vi": "lộng lẫy",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "graduation",
+      "vi": "lễ tốt nghiệp",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "grave",
+      "vi": "ngôi mộ",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "hairdresser",
+      "vi": "thợ làm tóc",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "height",
+      "vi": "chiều cao",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "helmet",
+      "vi": "mũ bảo hiểm",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "hidden",
+      "vi": "bị che giấu",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "hire",
+      "vi": "thuê",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "historic",
+      "vi": "mang tính lịch sử",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "holy",
+      "vi": "thần thánh",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "honest",
+      "vi": "trung thực",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "incident",
+      "vi": "sự cố",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "independent",
+      "vi": "độc lập",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "inevitable",
+      "vi": "không thể tránh khỏi",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "inhabitant",
+      "vi": "cư dân",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "insist",
+      "vi": "khăng khăng",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "isolation",
+      "vi": "sự cô lập",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "jungle",
+      "vi": "rừng rậm",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "justice",
+      "vi": "công lý",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "lamb",
+      "vi": "cừu non",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "layer",
+      "vi": "lớp",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "loud",
+      "vi": "to tiếng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "magician",
+      "vi": "ảo thuật gia",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "marble",
+      "vi": "đá cẩm thạch",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "massive",
+      "vi": "khổng lồ",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "mild",
+      "vi": "ôn hòa",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "misery",
+      "vi": "nỗi khổ sở",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "moisture",
+      "vi": "độ ẩm",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "necklace",
+      "vi": "vòng cổ",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "negotiate",
+      "vi": "đàm phán",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "nickname",
+      "vi": "biệt danh",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "notorious",
+      "vi": "khét tiếng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "numerous",
+      "vi": "đông đảo",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "nutrition",
+      "vi": "dinh dưỡng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "occupy",
+      "vi": "chiếm giữ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "ocean",
+      "vi": "đại dương",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "organic",
+      "vi": "hữu cơ",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "owe",
+      "vi": "nợ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "palm",
+      "vi": "lòng bàn tay",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "parrot",
+      "vi": "con vẹt",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "passive",
+      "vi": "thụ động",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "peanut",
+      "vi": "đậu phộng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "phenomenon",
+      "vi": "hiện tượng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "positive",
+      "vi": "tích cực",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "possess",
+      "vi": "sở hữu",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "prejudice",
+      "vi": "định kiến",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "prisoner",
+      "vi": "tù nhân",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "protect",
+      "vi": "bảo vệ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "purse",
+      "vi": "ví nữ",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "react",
+      "vi": "phản ứng",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "recover",
+      "vi": "hồi phục",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "reflection",
+      "vi": "sự phản chiếu",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "remedy",
+      "vi": "phương thuốc",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "remove",
+      "vi": "loại bỏ",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "respect",
+      "vi": "sự tôn trọng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "sacred",
+      "vi": "linh thiêng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "saucepan",
+      "vi": "cái xoong",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "scholarship",
+      "vi": "học bổng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "sickness",
+      "vi": "bệnh tật",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "spider",
+      "vi": "con nhện",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "stress",
+      "vi": "căng thẳng",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "sunset",
+      "vi": "hoàng hôn",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "surgeon",
+      "vi": "bác sĩ phẫu thuật",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "terrified",
+      "vi": "khiếp sợ",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "tragic",
+      "vi": "bi thảm",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "unemployed",
+      "vi": "thất nghiệp",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "unique",
+      "vi": "độc nhất",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "valuable",
+      "vi": "có giá trị",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "visible",
+      "vi": "có thể nhìn thấy",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "volunteer",
+      "vi": "tình nguyện",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "en": "widespread",
+      "vi": "lan rộng",
+      "level": 1,
+      "pos": "adjective"
+    },
+    {
+      "en": "wrist",
+      "vi": "cổ tay",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "en": "affectionate",
+      "vi": "trìu mến",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "alliance",
+      "vi": "liên minh",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "ambassador",
+      "vi": "đại sứ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "amplifier",
+      "vi": "bộ khuếch đại",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "analogy",
+      "vi": "phép loại suy",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "analyst",
+      "vi": "nhà phân tích",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "anchor",
+      "vi": "mỏ neo",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "ban",
+      "vi": "lệnh cấm",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "beneficial",
+      "vi": "có lợi",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "blast",
+      "vi": "vụ nổ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "bud",
+      "vi": "nụ hoa",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "bully",
+      "vi": "bắt nạt",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "caring",
+      "vi": "biết quan tâm",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "catchy",
+      "vi": "bắt tai",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "cheat",
+      "vi": "gian lận",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "chew",
+      "vi": "nhai",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "childish",
+      "vi": "trẻ con",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "colleague",
+      "vi": "đồng nghiệp",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "collector",
+      "vi": "nhà sưu tầm",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "coma",
+      "vi": "hôn mê",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "community",
+      "vi": "cộng đồng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "compulsory",
+      "vi": "bắt buộc",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "consent",
+      "vi": "sự đồng ý",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "convert",
+      "vi": "chuyển đổi",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "crater",
+      "vi": "miệng núi lửa",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "creation",
+      "vi": "sự sáng tạo",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "crew",
+      "vi": "phi hành đoàn",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "cube",
+      "vi": "khối lập phương",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "decay",
+      "vi": "phân hủy",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "deceptive",
+      "vi": "dễ gây lừa dối",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "demanding",
+      "vi": "khắt khe",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "dependable",
+      "vi": "đáng tin cậy",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "despise",
+      "vi": "khinh thường",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "discipline",
+      "vi": "kỷ luật",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "distract",
+      "vi": "làm xao nhãng",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "donkey",
+      "vi": "con lừa",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "drain",
+      "vi": "cống thoát nước",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "electrician",
+      "vi": "thợ điện",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "environment",
+      "vi": "môi trường",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "ethnic",
+      "vi": "thuộc dân tộc",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "exhaustion",
+      "vi": "sự kiệt sức",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "faulty",
+      "vi": "bị lỗi",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "flexible",
+      "vi": "linh hoạt",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "foul",
+      "vi": "hôi thối",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "fox",
+      "vi": "con cáo",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "frugal",
+      "vi": "tằn tiện",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "genuine",
+      "vi": "chân thật",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "germ",
+      "vi": "vi trùng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "glare",
+      "vi": "ánh sáng chói",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "harmless",
+      "vi": "vô hại",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "heritage",
+      "vi": "di sản",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "immigrant",
+      "vi": "người nhập cư",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "immortality",
+      "vi": "sự bất tử",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "injured",
+      "vi": "bị thương",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "investment",
+      "vi": "sự đầu tư",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "irrational",
+      "vi": "phi lý",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "irresistible",
+      "vi": "không thể cưỡng lại",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "landslide",
+      "vi": "sạt lở đất",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "lawn",
+      "vi": "bãi cỏ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "legendary",
+      "vi": "huyền thoại",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "loneliness",
+      "vi": "sự cô đơn",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "manual",
+      "vi": "thủ công",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "mature",
+      "vi": "trưởng thành",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "miniature",
+      "vi": "thu nhỏ",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "minister",
+      "vi": "bộ trưởng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "mixture",
+      "vi": "hỗn hợp",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "morality",
+      "vi": "đạo đức",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "mortgage",
+      "vi": "thế chấp",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "multiply",
+      "vi": "nhân lên",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "optimistic",
+      "vi": "lạc quan",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "outskirts",
+      "vi": "vùng ngoại ô",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "overtake",
+      "vi": "vượt qua (xe)",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "paperwork",
+      "vi": "giấy tờ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "paralysis",
+      "vi": "sự tê liệt",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "parliament",
+      "vi": "quốc hội",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "particle",
+      "vi": "hạt (vật lý)",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "persistence",
+      "vi": "sự kiên trì",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "perspective",
+      "vi": "góc nhìn",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "pine",
+      "vi": "cây thông",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "plumber",
+      "vi": "thợ sửa ống nước",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "postpone",
+      "vi": "hoãn lại",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "predicament",
+      "vi": "tình thế khó khăn",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "puzzled",
+      "vi": "bối rối",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "quotation",
+      "vi": "lời trích dẫn",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "recreation",
+      "vi": "sự giải trí",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "reinforce",
+      "vi": "củng cố",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "relief",
+      "vi": "sự nhẹ nhõm",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "repetition",
+      "vi": "sự lặp lại",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "revenge",
+      "vi": "sự trả thù",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "ridge",
+      "vi": "sườn núi",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "rug",
+      "vi": "tấm thảm nhỏ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "senator",
+      "vi": "thượng nghị sĩ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "shopkeeper",
+      "vi": "chủ cửa hàng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "shoplifter",
+      "vi": "kẻ trộm đồ trong cửa hàng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "slang",
+      "vi": "tiếng lóng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "slaughter",
+      "vi": "sự tàn sát",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "snowball",
+      "vi": "quả cầu tuyết",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "sob",
+      "vi": "khóc nức nở",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "sparrow",
+      "vi": "chim sẻ",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "squeeze",
+      "vi": "vắt ép",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "straighten",
+      "vi": "làm thẳng",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "surveillance",
+      "vi": "sự giám sát",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "tame",
+      "vi": "đã thuần hóa",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "tender",
+      "vi": "dịu dàng",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "thrilled",
+      "vi": "vui sướng tột độ",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "torch",
+      "vi": "ngọn đuốc",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "transparent",
+      "vi": "trong suốt",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "tray",
+      "vi": "cái khay",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "trivial",
+      "vi": "tầm thường",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "unsuitable",
+      "vi": "không phù hợp",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "unwise",
+      "vi": "thiếu khôn ngoan",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "upbringing",
+      "vi": "sự nuôi dạy",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "waistcoat",
+      "vi": "áo gi-lê",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "wasp",
+      "vi": "ong bắp cày",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "weed",
+      "vi": "cỏ dại",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "whip",
+      "vi": "quất roi",
+      "level": 2,
+      "pos": "verb"
+    },
+    {
+      "en": "witty",
+      "vi": "dí dỏm",
+      "level": 2,
+      "pos": "adjective"
+    },
+    {
+      "en": "worship",
+      "vi": "sự thờ cúng",
+      "level": 2,
+      "pos": "noun"
+    },
+    {
+      "en": "abound",
+      "vi": "có rất nhiều",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "accustomed",
+      "vi": "quen thuộc với",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "acidic",
+      "vi": "có tính axit",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "acoustic",
+      "vi": "thuộc âm thanh",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "advantageous",
+      "vi": "có lợi thế",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "aesthetic",
+      "vi": "thẩm mỹ",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "aimless",
+      "vi": "không mục đích",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "alienate",
+      "vi": "làm xa lánh",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "align",
+      "vi": "căn thẳng hàng",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "aquarium",
+      "vi": "bể cá",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "bearded",
+      "vi": "có râu",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "bliss",
+      "vi": "hạnh phúc tột cùng",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "brainwash",
+      "vi": "tẩy não",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "bribery",
+      "vi": "sự hối lộ",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "bulky",
+      "vi": "cồng kềnh",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "bureaucratic",
+      "vi": "quan liêu",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "candid",
+      "vi": "thẳng thắn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "ceaseless",
+      "vi": "không ngừng nghỉ",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "cite",
+      "vi": "trích dẫn",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "clench",
+      "vi": "nghiến chặt",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "climax",
+      "vi": "cao trào",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "clinical",
+      "vi": "thuộc lâm sàng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "collaborator",
+      "vi": "cộng tác viên",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "comprise",
+      "vi": "bao gồm",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "concur",
+      "vi": "đồng tình",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "constraint",
+      "vi": "sự ràng buộc",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "convoluted",
+      "vi": "rắc rối",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "credibility",
+      "vi": "sự tín nhiệm",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "crude",
+      "vi": "thô sơ",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "crumb",
+      "vi": "mẩu vụn bánh",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "customary",
+      "vi": "theo thông lệ",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "daunting",
+      "vi": "làm nản lòng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "daydream",
+      "vi": "mơ mộng",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "depiction",
+      "vi": "sự miêu tả",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "deprivation",
+      "vi": "sự thiếu thốn",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "descent",
+      "vi": "sự đi xuống",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "discourse",
+      "vi": "diễn ngôn",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "diverge",
+      "vi": "rẽ hướng",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "eccentric",
+      "vi": "lập dị",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "ego",
+      "vi": "cái tôi",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "elaborate",
+      "vi": "công phu",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "elevate",
+      "vi": "nâng cao",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "exert",
+      "vi": "dùng (sức lực)",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "extortion",
+      "vi": "sự tống tiền",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "extravagance",
+      "vi": "sự phung phí",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "farce",
+      "vi": "trò hề",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "fatality",
+      "vi": "ca tử vong",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "ferocious",
+      "vi": "hung dữ",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "flask",
+      "vi": "bình thót cổ",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "flatter",
+      "vi": "tâng bốc",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "formality",
+      "vi": "thủ tục",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "formulate",
+      "vi": "đề ra (kế hoạch)",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "fraction",
+      "vi": "phân số",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "frosty",
+      "vi": "lạnh giá",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "fusion",
+      "vi": "sự hợp nhất",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "gem",
+      "vi": "đá quý",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "genome",
+      "vi": "bộ gen",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "geological",
+      "vi": "thuộc địa chất",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "ghostly",
+      "vi": "như ma",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "gourmet",
+      "vi": "sành ăn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "grapefruit",
+      "vi": "quả bưởi",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "gruesome",
+      "vi": "ghê rợn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "haggle",
+      "vi": "mặc cả",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "hedgehog",
+      "vi": "con nhím",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "heighten",
+      "vi": "tăng cường",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "hostile",
+      "vi": "thù địch",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "hypocrisy",
+      "vi": "thói đạo đức giả",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "immense",
+      "vi": "bao la",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "impoverished",
+      "vi": "bần cùng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "inexplicable",
+      "vi": "không thể giải thích",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "ingenious",
+      "vi": "tài tình",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "inheritance",
+      "vi": "tài sản thừa kế",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "intellect",
+      "vi": "trí tuệ",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "irony",
+      "vi": "sự trớ trêu",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "legacy",
+      "vi": "di sản để lại",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "loom",
+      "vi": "hiện ra lờ mờ",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "misplace",
+      "vi": "để lạc chỗ",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "occupant",
+      "vi": "người cư ngụ",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "oddity",
+      "vi": "điều kỳ quặc",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "panoramic",
+      "vi": "toàn cảnh",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "parasite",
+      "vi": "ký sinh trùng",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "peacock",
+      "vi": "con công",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "peasant",
+      "vi": "nông dân",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "pendulum",
+      "vi": "con lắc",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "plausible",
+      "vi": "nghe có lý",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "plummet",
+      "vi": "lao dốc",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "plunge",
+      "vi": "lao xuống",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "posture",
+      "vi": "tư thế",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "predecessor",
+      "vi": "người tiền nhiệm",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "prolific",
+      "vi": "sung mãn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "provoke",
+      "vi": "khiêu khích",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "rapport",
+      "vi": "mối quan hệ hòa hợp",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "reassure",
+      "vi": "trấn an",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "reminisce",
+      "vi": "hồi tưởng",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "remorse",
+      "vi": "sự hối hận",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "renown",
+      "vi": "danh tiếng",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "resent",
+      "vi": "oán giận",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "resilience",
+      "vi": "khả năng phục hồi",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "restoration",
+      "vi": "sự trùng tu",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "rotate",
+      "vi": "xoay",
+      "level": 3,
+      "pos": "verb"
+    },
+    {
+      "en": "rudimentary",
+      "vi": "sơ đẳng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "ruthless",
+      "vi": "tàn nhẫn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "sarcastic",
+      "vi": "mỉa mai",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "scenario",
+      "vi": "kịch bản",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "scorn",
+      "vi": "sự khinh miệt",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "screenwriter",
+      "vi": "nhà biên kịch",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "scrutiny",
+      "vi": "sự xem xét kỹ",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "seedling",
+      "vi": "cây con",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "sentimental",
+      "vi": "đa cảm",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "stamina",
+      "vi": "sức bền",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "supple",
+      "vi": "dẻo dai",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "synthetic",
+      "vi": "nhân tạo",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "taut",
+      "vi": "căng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "tedious",
+      "vi": "tẻ nhạt",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "traumatic",
+      "vi": "gây sang chấn",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "tycoon",
+      "vi": "ông trùm",
+      "level": 3,
+      "pos": "noun"
+    },
+    {
+      "en": "versatile",
+      "vi": "đa năng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "victorious",
+      "vi": "chiến thắng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "voluntary",
+      "vi": "tự nguyện",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "wary",
+      "vi": "dè chừng",
+      "level": 3,
+      "pos": "adjective"
+    },
+    {
+      "en": "abhor",
+      "vi": "ghê tởm",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "agile",
+      "vi": "nhanh nhẹn",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "allegory",
+      "vi": "truyện ngụ ngôn",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "allusion",
+      "vi": "sự ám chỉ",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "angst",
+      "vi": "nỗi lo âu",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "anonymity",
+      "vi": "sự ẩn danh",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "apprehend",
+      "vi": "bắt giữ",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "archetype",
+      "vi": "nguyên mẫu",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "arduous",
+      "vi": "gian khổ",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "averse",
+      "vi": "có ác cảm",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "babble",
+      "vi": "nói bập bẹ",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "banish",
+      "vi": "trục xuất",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "bogus",
+      "vi": "giả mạo",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "breadwinner",
+      "vi": "trụ cột gia đình",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "brevity",
+      "vi": "sự ngắn gọn",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "calamitous",
+      "vi": "gây tai họa",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "capacious",
+      "vi": "rộng rãi",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "chronology",
+      "vi": "trình tự thời gian",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "colloquial",
+      "vi": "thông tục",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "conjecture",
+      "vi": "phỏng đoán",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "corpse",
+      "vi": "xác chết",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "cosmic",
+      "vi": "thuộc vũ trụ",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "counsel",
+      "vi": "lời khuyên",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "crony",
+      "vi": "bạn nối khố",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "curator",
+      "vi": "người phụ trách bảo tàng",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "deficient",
+      "vi": "thiếu hụt",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "denote",
+      "vi": "biểu thị",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "drudgery",
+      "vi": "công việc nặng nhọc",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "edifice",
+      "vi": "dinh thự",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "elated",
+      "vi": "phấn khởi",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "eminent",
+      "vi": "lỗi lạc",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "emulate",
+      "vi": "noi gương",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "encompass",
+      "vi": "bao quát",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "engender",
+      "vi": "gây ra",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "etch",
+      "vi": "khắc",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "euphoria",
+      "vi": "niềm hân hoan",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "extant",
+      "vi": "còn tồn tại",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "exude",
+      "vi": "toát ra",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "fallacy",
+      "vi": "ngụy biện",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "feign",
+      "vi": "giả vờ",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "fluctuate",
+      "vi": "dao động",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "grievance",
+      "vi": "nỗi bất bình",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "haughty",
+      "vi": "kiêu kỳ",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "hermit",
+      "vi": "ẩn sĩ",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "huddle",
+      "vi": "túm tụm",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "hull",
+      "vi": "thân tàu",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "ignominious",
+      "vi": "nhục nhã",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "inexorable",
+      "vi": "không lay chuyển được",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "ingenuous",
+      "vi": "ngây thơ",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "innuendo",
+      "vi": "lời bóng gió",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "inscrutable",
+      "vi": "bí ẩn khó dò",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "insular",
+      "vi": "thiển cận",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "interlude",
+      "vi": "quãng nghỉ",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "irrevocable",
+      "vi": "không thể thu hồi",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "maggot",
+      "vi": "con giòi",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "malice",
+      "vi": "ác ý",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "mariner",
+      "vi": "thủy thủ",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "mediate",
+      "vi": "làm trung gian hòa giải",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "melodious",
+      "vi": "du dương",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "meteorology",
+      "vi": "khí tượng học",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "mottled",
+      "vi": "lốm đốm",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "ordain",
+      "vi": "phong chức",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "ore",
+      "vi": "quặng",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "paramount",
+      "vi": "tối quan trọng",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "perverse",
+      "vi": "ngang ngược",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "precocious",
+      "vi": "sớm phát triển",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "predilection",
+      "vi": "sự ưa thích đặc biệt",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "primeval",
+      "vi": "nguyên thủy",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "prolong",
+      "vi": "kéo dài",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "protrude",
+      "vi": "nhô ra",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "provincial",
+      "vi": "thuộc tỉnh lẻ",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "punitive",
+      "vi": "mang tính trừng phạt",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "qualm",
+      "vi": "sự áy náy",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "recluse",
+      "vi": "người sống ẩn dật",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "reconcile",
+      "vi": "làm lành",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "recuperate",
+      "vi": "hồi phục sức khỏe",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "redundancy",
+      "vi": "sự dư thừa",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "relegate",
+      "vi": "giáng cấp",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "reproach",
+      "vi": "trách móc",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "resuscitate",
+      "vi": "hồi sức cấp cứu",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "reverberate",
+      "vi": "vang dội",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "rhetoric",
+      "vi": "thuật hùng biện",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "rift",
+      "vi": "rạn nứt",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "ruminate",
+      "vi": "suy ngẫm",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "scavenger",
+      "vi": "loài ăn xác thối",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "seedy",
+      "vi": "tồi tàn",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "slab",
+      "vi": "phiến đá",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "solicit",
+      "vi": "khẩn khoản xin",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "solitary",
+      "vi": "đơn độc",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "spire",
+      "vi": "ngọn tháp nhọn",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "spontaneity",
+      "vi": "sự tự phát",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "stringent",
+      "vi": "nghiêm ngặt",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "subsidize",
+      "vi": "trợ cấp",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "substantiate",
+      "vi": "chứng minh",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "synthesis",
+      "vi": "sự tổng hợp",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "tacit",
+      "vi": "ngầm hiểu",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "taciturn",
+      "vi": "ít nói",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "tenacity",
+      "vi": "sự bền bỉ",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "thicket",
+      "vi": "bụi rậm",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "totter",
+      "vi": "đi lảo đảo",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "treachery",
+      "vi": "sự phản bội",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "truism",
+      "vi": "chân lý hiển nhiên",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "unobtrusive",
+      "vi": "kín đáo",
+      "level": 4,
+      "pos": "adjective"
+    },
+    {
+      "en": "utilize",
+      "vi": "tận dụng",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "vermin",
+      "vi": "sâu bọ có hại",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "vortex",
+      "vi": "xoáy nước",
+      "level": 4,
+      "pos": "noun"
+    },
+    {
+      "en": "wheeze",
+      "vi": "thở khò khè",
+      "level": 4,
+      "pos": "verb"
+    },
+    {
+      "en": "wistful",
+      "vi": "bâng khuâng",
+      "level": 4,
+      "pos": "adjective"
+    }
   ]
 }
