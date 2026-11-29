@@ -1,6 +1,6 @@
 # Plan: Live quiz tiếng Anh tự động trên TikTok
 
-Trạng thái: **v3 — đang triển khai.** Xong: bước 1–7b + adapter TikTok (bước 8, chưa test live đông người). Còn: 9 (tải + tổng duyệt). · Ngày: 2026-11-29
+Trạng thái: **v3 — đang triển khai.** Xong: bước 1–9 phần tự động (test tải đạt, xem mục 9). Còn: tổng duyệt với live thật — 3 vòng trong [docs/van-hanh.md](../van-hanh.md#4-tổng-duyệt-trước-buổi-live-đầu-tiên), cần người vận hành làm. · Ngày: 2026-11-29
 
 ## 1. Yêu cầu
 
@@ -196,3 +196,25 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 - Live tự động/lặp nội dung có thể bị TikTok giảm phân phối → theo dõi tài khoản những phiên đầu.
 - `tiktok-live-connector` không chính thức, có thể hỏng khi TikTok đổi giao thức; adapter cô lập ở biên, FakeSource vẫn chạy được; theo dõi quota sign server.
 - Độ trễ comment không đều giữa người xem (mục 3).
+
+## 9. Kết quả test tải
+
+Chạy ngày 2026-11-29 trên máy dev (Windows 11, Node 24) bằng `npm run load`: server riêng, 3 client WebSocket + 1 overlay thật trong Chromium, vòng chơi rút ngắn (8s/câu, 5 câu/mùa) để chạy qua nhiều vòng và nhiều lần reset mùa. Comment gửi qua đúng đường `runner.pushComment` mà adapter TikTok dùng.
+
+| Chỉ số | Ngưỡng | 50 comment/s × 10 phút | 200 comment/s × 60s |
+|--------|--------|------------------------|---------------------|
+| Comment server nhận | đủ | 30.049 / 30.049 | 12.022 / 12.022 |
+| Độ trễ comment đúng → client (p50 / p99 / max) | p99 < 100ms | 0,5 / 1,2 / 2,4 ms | 0,6 / 1,4 / 3,9 ms |
+| Event loop p99 (cao nhất) | < 50ms | 20,6 ms | 16,9 ms |
+| RAM server tăng sau warm-up | < 20MB | +0,2 MB (heap ~25MB) | +0,3 MB |
+| RAM overlay (Chromium) tăng | < 20MB | −0,1 MB (~1,7MB) | +0,1 MB |
+| Timer/socket đang mở | không tăng dần | 8–9 | 9–10 |
+| Client rớt kết nối | 0 | 0 (mỗi client nhận 12.290 message) | 0 |
+
+Ghi chú:
+
+- Event loop p99 ~16ms là độ phân giải đồng hồ mặc định của Windows (~15,6ms), có cả khi không tải — không phải do xử lý chậm.
+- 19/5.951 comment đúng (0,3%) không được tính vì gửi sát giây cuối, tới server sau khi hết giờ — đúng luật (`receivedAt >= endsAt` bị loại).
+- Độ trễ đo trên máy chạy (localhost). Người xem thấy chậm hơn thêm 2–5s do TikTok đẩy comment theo đợt và độ trễ stream — ngoài tầm kiểm soát của hệ thống (mục 3).
+- Lưu lượng comment thật chưa đo: vòng 1 tổng duyệt (`npm run replay` trên file ghi từ live đông) sẽ cho tốc độ cao nhất thực tế để so với mức 200 comment/s đã test.
+
