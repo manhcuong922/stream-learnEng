@@ -6,6 +6,9 @@
 - E2E giao diện (Playwright, tự bật server cổng 3210): `npm run e2e` — ảnh chụp ở `test-results/overlay/`
 - Xem cảnh overlay không cần server: `/overlay?mock=revealing` (danh sách cảnh: `src/web/scenes.ts`)
 - Sửa bộ từ: sửa `src/data/words.csv` (mở bằng Excel được) → `npm run words:build` → `npm run words:tts` (sinh mp3 còn thiếu) → `npm test`. Thêm từ mới: `npm run words:candidates -- 3` liệt kê từ C1 chưa dùng
+- Test tải: `npm run load -- --rate 50 --duration 600` (server riêng cổng 3320, báo cáo `test-results/load/report.json`, fail → exit 1)
+- Phân tích / phát lại live đã ghi: `npm run replay -- tests/fixtures/<file>.json [--play]`; file trong `tests/fixtures/` tự thành test hồi quy adapter
+- Hướng dẫn vận hành + tổng duyệt cho người chạy live: `docs/van-hanh.md`
 - Chạy trước khi báo xong: `npm run typecheck && npm run build && npm test` (+ `npm run e2e` nếu sửa `src/web`/`web`)
 
 # Conventions (khác mặc định)

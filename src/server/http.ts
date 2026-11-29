@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { ClientMessageSchema, type ServerMessage } from '../shared/protocol.js';
@@ -124,6 +125,11 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
   const ctx: ClientContext = { runner, bot: options.bot, audio: options.audio, signal: options.signal ?? new AbortController().signal, now, simSeq: { n: 0 } };
 
   const server: Server = createServer((req, res) => {
+    const path = new URL(req.url ?? '/', 'http://x').pathname;
+    if (path === '/api/stats' && req.method === 'GET') {
+      sendJson(res, stats(new URL(req.url ?? '/', 'http://x').searchParams.get('gc') === '1'));
+      return;
+    }
     handleHttp(req, res, webRoot, runner, options.audio).catch((error: unknown) => {
       log(`HTTP error: ${String(error)}`);
       if (!res.headersSent) res.writeHead(500).end('Internal error');
@@ -131,6 +137,23 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
   });
 
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_WS_PAYLOAD });
+  const loopDelay = monitorEventLoopDelay({ resolution: 10 });
+  loopDelay.enable();
+  const stats = (gc: boolean) => {
+    const g = globalThis as { gc?: () => void };
+    if (gc && typeof g.gc === 'function') g.gc();
+    const ms = (ns: number) => Math.round((ns / 1e6) * 10) / 10;
+    const delay = { p50: ms(loopDelay.percentile(50)), p99: ms(loopDelay.percentile(99)), max: ms(loopDelay.max) };
+    loopDelay.reset();
+    return {
+      uptimeSec: Math.round(process.uptime()),
+      memory: process.memoryUsage(),
+      eventLoopDelayMs: delay,
+      activeResources: process.getActiveResourcesInfo().length,
+      wsClients: wss.clients.size,
+      game: runner.stats(),
+    };
+  };
   server.on('upgrade', (req, socket, head) => {
     const path = new URL(req.url ?? '/', 'http://x').pathname;
     if (path !== '/ws' || !isAllowedOrigin(req.headers.origin)) {
@@ -171,6 +194,7 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
   return {
     url: `http://${address.address}:${address.port}`,
     close: async () => {
+      loopDelay.disable();
       for (const client of wss.clients) client.terminate();
       await new Promise<void>((r) => wss.close(() => r()));
       await new Promise<void>((r) => server.close(() => r()));

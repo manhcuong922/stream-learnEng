@@ -23,7 +23,9 @@
     "words:build": "tsx scripts/words/build.ts",
     "words:check": "tsx scripts/words/build.ts --check",
     "words:candidates": "tsx scripts/words/candidates.ts",
-    "words:tts": "tsx scripts/words/tts.ts"
+    "words:tts": "tsx scripts/words/tts.ts",
+    "load": "tsx scripts/load-test.ts",
+    "replay": "tsx scripts/replay.ts"
   },
   "repository": {
     "type": "git",

@@ -186,3 +186,22 @@ describe('HTTP', () => {
     expect((await fetch(`${server.url}/health`, { method: 'POST' })).status).toBe(405);
   });
 });
+
+describe('GET /api/stats', () => {
+  test('reports memory, event loop delay, active resources, ws clients and game counters', async () => {
+    const client = await Client.open(wsUrl);
+    await client.waitFor(() => true);
+
+    const stats = (await (await fetch(`${server.url}/api/stats`)).json()) as Record<string, unknown>;
+
+    expect(stats).toMatchObject({
+      uptimeSec: expect.any(Number),
+      memory: { heapUsed: expect.any(Number), rss: expect.any(Number) },
+      eventLoopDelayMs: { p50: expect.any(Number), p99: expect.any(Number), max: expect.any(Number) },
+      activeResources: expect.any(Number),
+      wsClients: 1,
+      game: { comments: 0, broadcasts: expect.any(Number) },
+    });
+    client.ws.close();
+  });
+});

@@ -20,6 +20,15 @@ export type ConfigResult = { readonly ok: true } | { readonly ok: false; readonl
 
 type Listener = (message: ServerMessage) => void;
 
+export interface RunnerStats {
+  readonly comments: number;
+  readonly commentBatches: number;
+  readonly correct: number;
+  readonly gifts: number;
+  readonly broadcasts: number;
+  readonly listeners: number;
+}
+
 const PERSIST_ON = new Set(['roundEnded', 'seasonReset', 'giftQueued']);
 
 /**
@@ -37,6 +46,7 @@ export class GameRunner {
   private flushQueued = false;
   private stopped = true;
   private readonly listeners = new Set<Listener>();
+  private counters = { comments: 0, commentBatches: 0, correct: 0, gifts: 0, broadcasts: 0 };
 
   constructor(private readonly options: RunnerOptions) {
     this.state = initialState(options.config, options.snapshot);
@@ -61,6 +71,7 @@ export class GameRunner {
 
   pushComment(comment: ChatComment): void {
     if (this.stopped) return;
+    this.counters.comments++;
     this.pending.push(comment);
     if (this.flushQueued) return;
     this.flushQueued = true;
@@ -68,12 +79,17 @@ export class GameRunner {
       this.flushQueued = false;
       const comments = this.pending;
       this.pending = [];
-      if (!this.stopped && comments.length > 0) this.dispatch({ kind: 'comments', comments });
+      if (!this.stopped && comments.length > 0) {
+        this.counters.commentBatches++;
+        this.dispatch({ kind: 'comments', comments });
+      }
     });
   }
 
   pushGift(gift: GiftReceived): void {
-    if (!this.stopped) this.dispatch({ kind: 'gift', gift });
+    if (this.stopped) return;
+    this.counters.gifts++;
+    this.dispatch({ kind: 'gift', gift });
   }
 
   command(command: AdminCommand): void {
@@ -90,6 +106,10 @@ export class GameRunner {
     this.dispatch({ kind: 'setConfig', config: next }, true);
     this.options.onConfigSaved?.(next);
     return { ok: true };
+  }
+
+  stats(): RunnerStats {
+    return { ...this.counters, listeners: this.listeners.size };
   }
 
   /** State cần lưu xuống đĩa (gọi khi tắt app để không mất điểm của câu đang chạy). */
@@ -131,6 +151,7 @@ export class GameRunner {
     this.state = out.state;
 
     for (const notice of out.notices) {
+      if (notice.kind === 'correctAnswer') this.counters.correct++;
       const live = toLiveEvent(notice);
       if (live) this.broadcast({ type: 'event', seq: 0, at: now, event: live });
     }
@@ -154,6 +175,7 @@ export class GameRunner {
 
   private broadcast(message: ServerMessage): void {
     const stamped = { ...message, seq: ++this.seq } as ServerMessage;
+    this.counters.broadcasts++;
     for (const listener of this.listeners) {
       try {
         listener(stamped);

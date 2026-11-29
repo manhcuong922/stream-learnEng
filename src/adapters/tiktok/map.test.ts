@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { mapChat, mapGift } from './map.js';
 
@@ -57,5 +57,24 @@ describe('mapGift', () => {
 
   test.each([null, {}, { user: { uniqueId: 'a' } }])('returns null for incomplete input %j', (raw) => {
     expect(mapGift(raw, 1)).toBeNull();
+  });
+});
+
+// Mọi file ghi từ live thật (npm run tiktok -- @user --record tests/fixtures/<tên>.json) tự thành test hồi quy:
+// nếu TikTok / thư viện đổi cấu trúc dữ liệu, tỉ lệ map được sẽ tụt và test báo ngay.
+describe('recorded fixtures', () => {
+  const dir = new URL('../../../tests/fixtures/', import.meta.url);
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+
+  test.each(files)('%s maps through the adapter without errors', (name) => {
+    const data = JSON.parse(readFileSync(new URL(name, dir), 'utf8')) as { chat?: unknown[]; gift?: unknown[] };
+    const withUser = (r: unknown) => typeof (r as { user?: { uniqueId?: unknown } })?.user?.uniqueId === 'string';
+
+    const chats = (data.chat ?? []).filter(withUser);
+    const mapped = chats.map((r) => mapChat(r, 1)).filter((c) => c !== null);
+    expect(mapped.length).toBe(chats.length);
+    for (const c of mapped) expect(c.text).toEqual(expect.any(String));
+
+    for (const g of data.gift ?? []) expect(() => mapGift(g, 1)).not.toThrow();
   });
 });

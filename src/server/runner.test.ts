@@ -286,3 +286,25 @@ describe('GameRunner helpers for the bot', () => {
     controller.abort();
   });
 });
+
+describe('GameRunner stats', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+  });
+
+  test('counts comments, batches, gifts and broadcasts', async () => {
+    const { runner, controller } = setup();
+    runner.start(controller.signal);
+    await vi.advanceTimersByTimeAsync(3000);
+
+    runner.pushComment(comment('a', 'hot'));
+    runner.pushComment(comment('b', 'cold'));
+    await vi.advanceTimersByTimeAsync(0);
+    runner.pushGift({ uniqueId: 'g', nickname: 'G', diamondCount: 1, repeatCount: 1, receivedAt: 3000 });
+
+    expect(runner.stats()).toMatchObject({ comments: 2, commentBatches: 1, gifts: 1, correct: 1 });
+    expect(runner.stats().broadcasts).toBeGreaterThan(3);
+    controller.abort();
+  });
+});
