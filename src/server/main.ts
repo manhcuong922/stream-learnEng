@@ -6,6 +6,7 @@ import { runTikTokSource } from '../adapters/tiktok/source.js';
 import type { GameSnapshot } from '../game/reducer.js';
 import { DEFAULT_GAME_CONFIG, parseGameConfig, type GameConfig } from '../shared/config.js';
 import { buildWordBank } from '../shared/words.js';
+import { AudioService } from './audio.js';
 import { Bot } from './bot.js';
 import { startAppServer } from './http.js';
 import { GameRunner } from './runner.js';
@@ -68,10 +69,17 @@ const bot = new Bot({
   },
 });
 
-const server = await startAppServer({ runner, bot, signal: controller.signal, webDir: 'web', port: PORT, log });
+const audio = await AudioService.load({
+  dir: join(DATA_DIR, 'audio'),
+  configPath: join(DATA_DIR, 'audio-config.json'),
+  onError: (e) => log(`❌ Lỗi lưu cấu hình âm thanh: ${String(e)}`),
+});
+
+const server = await startAppServer({ runner, bot, audio, signal: controller.signal, webDir: 'web', port: PORT, log });
 log(`🚀 Admin:   ${server.url}/admin`);
 log(`📺 Overlay: ${server.url}/overlay   (thêm ?guides=1 để thấy vùng cấm, ?bg=transparent để nền trong suốt)`);
 if (!existsSync(join('web', 'dist', 'overlay.js'))) log('⚠️  Chưa build giao diện — chạy npm run dev hoặc npm run build:web');
+log(`🎵 Âm thanh: ${audio.view().files.length} file, nhạc nền: ${audio.view().config.music.source}`);
 log(`📚 Bộ từ: ${[1, 2, 3, 4].map((l) => `L${l}=${words[l as 1].length}`).join(' ')}`);
 if (snapshot) log(`↩️  Chạy tiếp mùa ${snapshot.season}, câu ${snapshot.roundInSeason}/${config.roundsPerSeason}`);
 
@@ -104,7 +112,7 @@ async function shutdown(signal: string): Promise<void> {
   const finalState = runner.persistable();
   controller.abort();
   await stateWriter.write(finalState);
-  await Promise.all([configWriter.flush(), sourceDone, server.close()]);
+  await Promise.all([configWriter.flush(), audio.flush(), sourceDone, server.close()]);
   log('Đã lưu trạng thái. Tạm biệt!');
   process.exit(0);
 }

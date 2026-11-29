@@ -16,6 +16,7 @@ const SCENES = [
   'long-names',
   'gift',
   'disconnected',
+  'youtube',
 ];
 
 async function openScene(page: Page, scene: string): Promise<void> {

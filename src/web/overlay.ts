@@ -1,6 +1,7 @@
 // Overlay 1080x1920 cho OBS / TikTok LIVE Studio. Chỉ hiển thị state server gửi — không tự chấm điểm.
 import type { CorrectView, LiveEvent, OverlayState } from '../shared/protocol.js';
 import { $, connectLive, esc, LEVEL_LABEL } from './live.js';
+import { AudioEngine } from './audioEngine.js';
 import { SCENES } from './scenes.js';
 
 const W = 1080;
@@ -31,6 +32,10 @@ function render(next: OverlayState): void {
   state = next;
   const r = next.round;
   document.body.dataset.phase = next.phase;
+  if (next.phase !== lastPhase) {
+    if (next.phase === 'seasonEnd' && lastPhase !== '') engine.play('seasonEnd');
+    lastPhase = next.phase;
+  }
 
   $('roundNo').textContent = r ? `Câu ${next.roundInSeason + (isFinished() ? 0 : 1)}/${next.roundsPerSeason}` : `Mùa ${next.season}`;
   $('seasonNo').textContent = r ? `Mùa ${next.season}` : '';
@@ -156,29 +161,24 @@ function renderSeason(s: OverlayState): void {
       .join('')}</div>`;
 }
 
-// ---------- đọc đáp án ----------
-const muted = params.get('mute') === '1';
-const voice = new Audio();
-voice.preload = 'auto';
-
-/** Phát file đọc sinh sẵn; không có file / không phát được thì dùng giọng của trình duyệt. */
-function speakAnswer(answer: string): void {
-  if (muted) return;
-  const fallback = () => {
-    if (!('speechSynthesis' in window)) return;
-    const utterance = new SpeechSynthesisUtterance(answer);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.9;
-    speechSynthesis.speak(utterance);
-  };
-  voice.onerror = fallback;
-  voice.src = `/audio/words/${encodeURIComponent(answer)}.mp3`;
-  voice.play().catch(fallback);
-}
+// ---------- âm thanh ----------
+const engine = new AudioEngine({ muted: params.get('mute') === '1', music: !params.get('mock'), youtubeHost: $('yt') });
+let lastCorrectSfx = 0;
+let lastPhase = '';
+let lastCountdownDigit = 0;
 
 function onEvent(event: LiveEvent): void {
-  if (event.kind === 'roundEnded') speakAnswer(event.answer);
+  if (event.kind === 'roundEnded') {
+    engine.play('roundEnd');
+    setTimeout(() => engine.speak(event.answer), 450);
+  }
+  if (event.kind === 'letter') engine.play('letterReveal');
+  if (event.kind === 'correct' && performance.now() - lastCorrectSfx > 120) {
+    lastCorrectSfx = performance.now();
+    engine.play('correct');
+  }
   if (event.kind === 'giftQueued') {
+    engine.play('gift');
     toast(`🎁 ${event.nickname} chọn ${event.rounds} câu ${LEVEL_LABEL[event.level]}!`);
   }
 }
@@ -198,7 +198,10 @@ function tick(): void {
     const left = Math.max(0, s.phaseEndsAt - serverNow());
     const seconds = $('seconds');
     if (s.phase === 'countdown') {
-      $('prompt').textContent = String(Math.max(1, Math.ceil(left / 1000)));
+      const digit = Math.max(1, Math.ceil(left / 1000));
+      if (digit !== lastCountdownDigit && left > 0) engine.play('countdown');
+      lastCountdownDigit = digit;
+      $('prompt').textContent = String(digit);
       seconds.textContent = '';
     } else {
       seconds.textContent = s.phase === 'revealing' ? String(Math.ceil(left / 1000)) : '';
@@ -225,6 +228,11 @@ if (mock) {
   } else {
     render(scene.state);
     $('conn').hidden = !scene.disconnected;
+    if (scene.youtube) {
+      $('yt').hidden = false;
+      $('yt').innerHTML = '<div style="display:grid;place-items:center;height:100%;color:#fff;font-size:28px">▶ YouTube</div>';
+      document.body.classList.add('yt');
+    }
     for (const e of scene.events ?? []) onEvent(e);
     document.body.dataset.ready = '1';
   }
@@ -235,6 +243,7 @@ if (mock) {
       document.body.dataset.ready = '1';
     },
     onEvent,
+    onAudio: (audio) => engine.apply(audio),
     onConnection: (connected) => {
       $('conn').hidden = connected;
     },

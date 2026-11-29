@@ -83,6 +83,11 @@ body[data-phase='result'] .box, body[data-phase='intermission'] .box { border-co
 .board .row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .board .row .pts { font-variant-numeric: tabular-nums; color: var(--accent); }
 
+/* YouTube player: điều khoản YouTube yêu cầu hiển thị ≥ 200x200 → đặt góc dưới-phải vùng an toàn, BXH thu hẹp lại. */
+.yt { top: 1236px; left: calc(var(--x) + var(--w) - 200px); width: 200px; height: 200px; border-radius: 16px; overflow: hidden; background: #000; }
+.yt iframe { width: 200px; height: 200px; border: 0; display: block; }
+body.yt .board { width: calc(var(--w) - 216px); }
+
 .season { top: 300px; height: 1130px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .season h2 { margin: 0; font-size: 64px; font-weight: 900; text-align: center; }
 .podium { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 18px; width: 100%; height: 470px; }

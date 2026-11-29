@@ -1,5 +1,6 @@
 // Hợp đồng duy nhất giữa server và overlay/admin. Overlay chỉ hiển thị những gì ở đây.
 import { z } from 'zod';
+import type { AudioView } from './audio.js';
 
 export type PhaseName = 'idle' | 'countdown' | 'revealing' | 'result' | 'intermission' | 'seasonEnd';
 export type LevelNumber = 1 | 2 | 3 | 4;
@@ -70,13 +71,16 @@ export type LiveEvent =
 export type ServerMessage =
   | { readonly type: 'snapshot'; readonly seq: number; readonly state: OverlayState }
   | { readonly type: 'event'; readonly seq: number; readonly at: number; readonly event: LiveEvent }
-  | { readonly type: 'error'; readonly seq: number; readonly message: string };
+  | { readonly type: 'error'; readonly seq: number; readonly message: string }
+  /** Cấu hình âm thanh — gửi khi kết nối và mỗi lần đổi. Không tính vào seq của game. */
+  | { readonly type: 'audio'; readonly seq: 0; readonly audio: AudioView };
 
 export const ClientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('command'), command: z.enum(['start', 'pause', 'skipRound', 'resetLeaderboard']) }),
   z.object({ type: z.literal('setConfig'), patch: z.record(z.string(), z.unknown()) }),
   z.object({ type: z.literal('resync') }),
   z.object({ type: z.literal('bot'), settings: z.record(z.string(), z.unknown()) }),
+  z.object({ type: z.literal('setAudio'), patch: z.record(z.string(), z.unknown()) }),
   z.object({
     type: z.literal('simulate'),
     event: z.discriminatedUnion('kind', [

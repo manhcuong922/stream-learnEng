@@ -1,4 +1,5 @@
 // Kết nối WS dùng chung cho overlay và admin.
+import type { AudioView } from '../shared/audio.js';
 import type { ClientMessage, LevelNumber, LiveEvent, OverlayState, ServerMessage } from '../shared/protocol.js';
 
 export interface LiveHandlers {
@@ -6,6 +7,7 @@ export interface LiveHandlers {
   onEvent?(event: LiveEvent, at: number): void;
   onError?(message: string): void;
   onConnection?(connected: boolean): void;
+  onAudio?(audio: AudioView): void;
 }
 
 export interface LiveConnection {
@@ -44,6 +46,10 @@ export function connectLive(handlers: LiveHandlers): LiveConnection {
       const message = JSON.parse(e.data) as ServerMessage;
       if (message.type === 'error') {
         handlers.onError?.(message.message);
+        return;
+      }
+      if (message.type === 'audio') {
+        handlers.onAudio?.(message.audio);
         return;
       }
       if (lastSeq > 0 && message.seq > lastSeq + 1) send({ type: 'resync' });

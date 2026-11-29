@@ -6,6 +6,8 @@ export interface Scene {
   /** Event phát lại sau khi render (vd toast quà). */
   readonly events?: readonly LiveEvent[];
   readonly disconnected?: boolean;
+  /** Hiện ô YouTube giả (kiểm tra bố cục, không tải YouTube thật). */
+  readonly youtube?: boolean;
 }
 
 const base = (now: number): OverlayState => ({
@@ -99,4 +101,5 @@ export const SCENES: Record<string, (now: number) => Scene> = {
     events: [{ kind: 'giftQueued', nickname: 'Minh', level: 4, rounds: 3 }],
   }),
   disconnected: (now) => ({ state: { ...base(now), round: round(now) }, disconnected: true }),
+  youtube: (now) => ({ state: { ...base(now), round: round(now, { winners, correctCount: 3 }) }, youtube: true }),
 };

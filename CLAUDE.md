@@ -27,6 +27,9 @@
 - Reconnect phải exponential backoff (1s → cap 60s); loop vô hạn sẽ đốt quota sign server
 - `SIGN_API_KEY` đọc từ `.env` (đã gitignore), không hard-code
 - Overlay 1080x1920: chừa đáy ~25% (comment feed) và phải ~15% (nút tim/share)
+- Âm thanh: config riêng `data/audio-config.json`, áp dụng NGAY (khác config game áp từ câu sau); message WS `audio` có `seq: 0`, không tính vào seq game
+- API ghi (upload/xoá audio) phải có header `X-Admin: 1` + Origin localhost — đừng bỏ, đó là chống CSRF
+- Admin preview nhúng `/overlay?mute=1` — bỏ `mute` là bị đọc đáp án 2 lần khi mở admin cùng OBS
 
 # Workflow
 - Việc đụng nhiều file: đưa plan trước khi sửa

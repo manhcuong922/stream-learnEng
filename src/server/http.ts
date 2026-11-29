@@ -4,6 +4,8 @@ import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { ClientMessageSchema, type ServerMessage } from '../shared/protocol.js';
+import type { AudioService } from './audio.js';
+import { handleAudioHttp } from './audioRoutes.js';
 import { parseBotSettings, type Bot } from './bot.js';
 import type { GameRunner } from './runner.js';
 
@@ -13,6 +15,8 @@ export interface AppServerOptions {
   readonly bot?: Bot;
   /** Signal tắt app — bot dừng theo. */
   readonly signal?: AbortSignal;
+  /** Nhạc nền / hiệu ứng (tuỳ chọn). */
+  readonly audio?: AudioService;
   /** Thư mục file tĩnh (debug page, overlay build...). */
   readonly webDir: string;
   readonly port: number;
@@ -55,13 +59,14 @@ export function isAllowedOrigin(origin: string | undefined): boolean {
 export interface ClientContext {
   readonly runner: GameRunner;
   readonly bot?: Bot | undefined;
+  readonly audio?: AudioService | undefined;
   readonly signal: AbortSignal;
   readonly now: () => number;
   readonly simSeq: { n: number };
 }
 
 /** Xử lý 1 message client gửi lên; trả message cần gửi lại riêng cho client đó (nếu có). */
-export function handleClientMessage(ctx: ClientContext, raw: string): ServerMessage | null {
+export async function handleClientMessage(ctx: ClientContext, raw: string): Promise<ServerMessage | null> {
   const { runner, now, simSeq } = ctx;
   let json: unknown;
   try {
@@ -92,6 +97,11 @@ export function handleClientMessage(ctx: ClientContext, raw: string): ServerMess
         return { type: 'error', seq: 0, message: `Cấu hình bot sai: ${error instanceof Error ? error.message : String(error)}` };
       }
     }
+    case 'setAudio': {
+      if (!ctx.audio) return { type: 'error', seq: 0, message: 'Âm thanh không được bật trên server này' };
+      const result = await ctx.audio.update(msg.patch);
+      return result.ok ? null : { type: 'error', seq: 0, message: `Cấu hình âm thanh sai: ${result.error}` };
+    }
     case 'simulate': {
       const at = now();
       const ev = msg.event;
@@ -111,10 +121,10 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
   const now = options.now ?? Date.now;
   const log = options.log ?? (() => undefined);
   const webRoot = resolve(options.webDir);
-  const ctx: ClientContext = { runner, bot: options.bot, signal: options.signal ?? new AbortController().signal, now, simSeq: { n: 0 } };
+  const ctx: ClientContext = { runner, bot: options.bot, audio: options.audio, signal: options.signal ?? new AbortController().signal, now, simSeq: { n: 0 } };
 
   const server: Server = createServer((req, res) => {
-    handleHttp(req, res, webRoot, runner).catch((error: unknown) => {
+    handleHttp(req, res, webRoot, runner, options.audio).catch((error: unknown) => {
       log(`HTTP error: ${String(error)}`);
       if (!res.headersSent) res.writeHead(500).end('Internal error');
     });
@@ -136,12 +146,19 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
       if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(m));
     };
     const unsubscribe = runner.subscribe(send);
+    const sendAudio = (audio: NonNullable<ReturnType<AudioService['view']>>) => send({ type: 'audio', seq: 0, audio });
+    const unsubscribeAudio = options.audio?.subscribe(sendAudio);
     send(runner.snapshotMessage());
+    if (options.audio) sendAudio(options.audio.view());
     ws.on('message', (data) => {
-      const reply = handleClientMessage(ctx, data.toString());
-      if (reply) send(reply);
+      handleClientMessage(ctx, data.toString())
+        .then((reply) => reply && send(reply))
+        .catch((error: unknown) => log(`WS message error: ${String(error)}`));
     });
-    ws.on('close', unsubscribe);
+    ws.on('close', () => {
+      unsubscribe();
+      unsubscribeAudio?.();
+    });
     ws.on('error', (error) => log(`WS error: ${error.message}`));
   });
 
@@ -161,7 +178,8 @@ export async function startAppServer(options: AppServerOptions): Promise<AppServ
   };
 }
 
-async function handleHttp(req: IncomingMessage, res: ServerResponse, webRoot: string, runner: GameRunner): Promise<void> {
+async function handleHttp(req: IncomingMessage, res: ServerResponse, webRoot: string, runner: GameRunner, audio?: AudioService): Promise<void> {
+  if (audio && (await handleAudioHttp(req, res, audio, isAllowedOrigin))) return;
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405).end();
     return;

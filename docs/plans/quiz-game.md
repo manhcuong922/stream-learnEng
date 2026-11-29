@@ -1,6 +1,6 @@
 # Plan: Live quiz tiếng Anh tự động trên TikTok
 
-Trạng thái: **v3 — đang triển khai.** Xong: bước 1–7 + adapter TikTok (bước 8, chưa test live đông người). Còn: 7b (nhạc nền + hiệu ứng), 9 (tải + tổng duyệt). · Ngày: 2026-11-29
+Trạng thái: **v3 — đang triển khai.** Xong: bước 1–7b + adapter TikTok (bước 8, chưa test live đông người). Còn: 9 (tải + tổng duyệt). · Ngày: 2026-11-29
 
 ## 1. Yêu cầu
 
@@ -127,7 +127,7 @@ Countdown(3s) → Revealing(roundSeconds) → Result(resultSeconds) → Intermis
 | `seasonEnd` | BXH chung cuộc |
 
 - **Âm lượng**: `master`, `music`, `sfx`, `voice` (TTS đáp án) — slider 0–100. `duckMusic`: tự hạ nhạc nền còn X% khi đọc đáp án.
-- Upload: chỉ mp3/ogg/wav, tối đa 20MB/file, kiểm tra cả đuôi file và nội dung đầu file; lưu ở `data/audio/user/` (gitignore). Mặc định đi kèm bộ hiệu ứng miễn phí bản quyền (CC0).
+- Upload: chỉ mp3/ogg/wav, tối đa 20MB/file, kiểm tra cả đuôi file và nội dung đầu file; lưu ở `data/audio/` (gitignore), cấu hình ở `data/audio-config.json`. Hiệu ứng mặc định tổng hợp bằng Web Audio (tự tạo, không dùng file ngoài). Upload/xoá bắt buộc header `X-Admin` + Origin localhost (chống CSRF).
 - Đổi nhạc/hiệu ứng áp dụng **ngay** (không đợi vòng sau) qua message WS `audioConfig`.
 
 ## 3. Thời gian thực

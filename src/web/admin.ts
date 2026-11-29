@@ -1,5 +1,6 @@
 // Trang admin: điều khiển game, bot giả lập, giả lập comment/quà, sửa cấu hình.
 import type { LiveEvent, OverlayState } from '../shared/protocol.js';
+import { setupAudioPanel } from './adminAudio.js';
 import { $, connectLive, esc, LEVEL_LABEL } from './live.js';
 
 type FieldType = 'int' | 'float' | 'intList' | 'select' | 'tiers';
@@ -40,12 +41,15 @@ const errorHandlers: ((message: string) => void)[] = [];
 const live = connectLive({
   onSnapshot: render,
   onEvent: logEvent,
+  onAudio: (view) => audioPanel.onAudio(view),
   onError: (message) => (errorHandlers.at(-1) ?? ((m: string) => showMsg('ctrlMsg', `⚠ ${m}`, false)))(message),
   onConnection: (connected) => {
     $('conn').textContent = connected ? 'đã kết nối' : 'mất kết nối — đang thử lại…';
     $('conn').className = `pill ${connected ? 'ok' : 'bad'}`;
   },
 });
+
+const audioPanel = setupAudioPanel(live);
 
 // ---------- preview ----------
 const preview = $('preview');
